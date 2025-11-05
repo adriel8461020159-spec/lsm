@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guante Traductor de Señas Mexicano (LSM)</title>
+<style>
+  :root{
+    --accent:#007bff;
+    --accent2:#6a11cb;
+    --card:#ffffff;
+    --text:#111;
+    --radius:14px;
+    --shadow:0 6px 18px rgba(0,0,0,0.1);
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:url("Ing-Electronica.png") no-repeat center center fixed;
+    background-size:cover;
+    color:var(--text);
+    line-height:1.6;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(200,220,255,0.9));
+    z-index:-1;
+  }
+
+  header{
+    background:rgba(255,255,255,0.95);
+    box-shadow:0 2px 12px rgba(0,0,0,0.2);
+    position:sticky;top:0;z-index:60;
+    backdrop-filter:blur(5px);
+  }
+  .header-container{
+    max-width:1200px;margin:auto;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 20px;flex-wrap:wrap;
+  }
+  .header-center{
+    display:flex;align-items:center;justify-content:center;
+    gap:15px;width:100%;
+  }
+  .header-center img{
+    height:80px;width:auto;object-fit:contain;transition:transform .3s ease;
+  }
+  .header-center img:hover{transform:scale(1.1);}
+  .header-title{text-align:center;}
+  h1{
+    margin:0;color:var(--accent2);
+    font-size:24px;font-weight:700;
+    text-shadow:1px 1px 3px rgba(0,0,0,0.1);
+  }
+  .subtitle{color:#555;font-size:14px;margin-top:3px;}
+  .download-btn{
+    background:var(--accent2);
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    transition:.2s;
+  }
+  .download-btn:hover{
+    background:#520ea1;
+    box-shadow:0 0 10px rgba(106,17,203,0.4);
+  }
+
+  main{
+    max-width:1200px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:240px 1fr;
+    gap:22px;
+    padding:0 20px;
+  }
+  @media(max-width:950px){
+    main{grid-template-columns:1fr;}
+    .sidebar{display:none;}
+  }
+
+  .sidebar{
+    background:rgba(255,255,255,0.95);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;
+    position:sticky;
+    top:130px;
+    height:80vh;
+    overflow-y:auto;
+    border-left:4px solid var(--accent2);
+  }
+  .sidebar h3{margin-top:0;color:var(--accent2);}
+  .sidebar ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+  .sidebar a{
+    display:block;text-decoration:none;
+    background:#eef4ff;color:var(--accent2);
+    padding:8px 10px;
+    border-radius:8px;
+    text-align:center;
+    font-weight:500;
+    transition:all .2s;
+  }
+  .sidebar a:hover{
+    background:var(--accent2);color:white;transform:translateX(4px) scale(1.05);
+    box-shadow:0 0 8px rgba(106,17,203,0.4);
+  }
+
+  .card{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:24px;
+    margin-bottom:22px;
+    animation:fadeIn .5s ease;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  }
+  h2{color:var(--accent2);margin-top:0;border-bottom:2px solid var(--accent2);display:inline-block;padding-bottom:3px;}
+  footer{text-align:center;color:#333;padding:20px;font-size:14px;}
+  section{scroll-margin-top:160px;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    document.querySelectorAll('.sidebar a').forEach(link=>{
+      link.addEventListener('click', e=>{
+        e.preventDefault();
+        const target=document.querySelector(link.getAttribute('href'));
+        const yOffset=window.innerHeight/2 - target.offsetHeight/2;
+        const y=target.getBoundingClientRect().top + window.pageYOffset - yOffset;
+        window.scrollTo({top:y,behavior:'smooth'});
+      });
+    });
+  });
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="header-center">
+      <img src="ITSP-escudo.png" alt="Escudo ITSP">
+      <div class="header-title">
+        <h1>Guante Traductor de Señas Mexicano (LSM)</h1>
+        <div class="subtitle">Proyecto tecnológico para inclusión comunicativa</div>
+      </div>
+      <img src="Ing-Electronica.png" alt="Ingeniería Electrónica">
+    </div>
+
+    <!-- Botón para descargar PDF -->
+  <a href="https://drive.google.com/drive/folders/1gX2DGAYZ12qjWaMAyBVQzaI6ZIcz9Udn?usp=drive_link"
+   target="_blank"
+   style="display:inline-block;
+          padding:10px 20px;
+          background-color:#007BFF;
+          color:white;
+          text-decoration:none;
+          border-radius:8px;
+          font-weight:bold;">
+  Descargar PDF
+
+
+    </a>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <h3>Secciones</h3>
+    <ul>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#funcionamiento">Funcionamiento</a></li>
+      <li><a href="#sensores">Sensores</a></li>
+      <li><a href="#microcontroladores">Microcontroladores</a></li>
+      <li><a href="#comunicacion">Conexión inalámbrica</a></li>
+      <li><a href="#conversion">Conversión a voz o texto</a></li>
+      <li><a href="#algoritmos">Algoritmos</a></li>
+      <li><a href="#ergonomia">Diseño ergonómico</a></li>
+      <li><a href="#importancia">Importancia LSM</a></li>
+      <li><a href="#inclusion">Inclusión social</a></li>
+      <li><a href="#accesibilidad">Accesibilidad</a></li>
+      <li><a href="#impacto">Impacto educativo y laboral</a></li>
+      <li><a href="#etica">Ética y privacidad</a></li>
+    </ul>
+  </aside>
+
+  <div>
+    <section id="introduccion" class="card">
+      <h2>Introducción</h2>
+      <p>El proyecto <b>Guante Traductor de Señas Mexicano (LSM)</b> tiene como objetivo mejorar la comunicación entre personas sordas y oyentes mediante un sistema electrónico que traduce el lenguaje de señas en texto o voz, promoviendo la inclusión social.</p>
+    </section>
+
+    <section id="funcionamiento" class="card">
+      <h2>Funcionamiento</h2>
+      <p>El guante cuenta con sensores que detectan los movimientos y posiciones de los dedos. Estos datos son enviados a un microcontrolador que interpreta las señales y las traduce a texto o audio a través de una aplicación o dispositivo conectado.</p>
+    </section>
+
+    <section id="sensores" class="card">
+      <h2>Sensores</h2>
+      <p>Se utilizan sensores flex, acelerómetros y giroscopios para registrar la flexión de los dedos y el movimiento de la mano. Estos componentes permiten una detección precisa de las señas realizadas.</p>
+    </section>
+
+    <section id="microcontroladores" class="card">
+      <h2>Microcontroladores</h2>
+      <p>El proyecto emplea microcontroladores como el <b>Arduino Uno</b> o el <b>ESP32</b>, que procesan las señales de los sensores y las transmiten a un sistema de interpretación o a una base de datos.</p>
+    </section>
+
+    <section id="comunicacion" class="card">
+      <h2>Conexión inalámbrica</h2>
+      <p>El guante puede enviar la información de forma inalámbrica mediante <b>Bluetooth o WiFi</b>, permitiendo su integración con teléfonos inteligentes o computadoras.</p>
+    </section>
+
+    <section id="conversion" class="card">
+      <h2>Conversión a voz o texto</h2>
+      <p>El sistema traduce los gestos captados en texto que se muestra en pantalla o se convierte a voz mediante un sintetizador de habla, facilitando la comunicación inmediata.</p>
+    </section>
+
+    <section id="algoritmos" class="card">
+      <h2>Algoritmos</h2>
+      <p>Para interpretar correctamente las señas, se utilizan algoritmos de <b>aprendizaje automático</b> y redes neuronales que reconocen patrones en los datos de los sensores.</p>
+    </section>
+
+    <section id="ergonomia" class="card">
+      <h2>Diseño ergonómico</h2>
+      <p>El guante se diseña con materiales ligeros y flexibles que permiten comodidad y libertad de movimiento, sin interferir con las actividades del usuario.</p>
+    </section>
+
+    <section id="importancia" class="card">
+      <h2>Importancia del LSM</h2>
+      <p>El Lenguaje de Señas Mexicano (LSM) es un medio de comunicación vital para la comunidad sorda. Este proyecto busca promover su reconocimiento y facilitar la interacción con personas oyentes.</p>
+    </section>
+
+    <section id="inclusion" class="card">
+      <h2>Inclusión social</h2>
+      <p>Con esta herramienta, se fomenta la inclusión educativa y laboral, eliminando barreras de comunicación y generando igualdad de oportunidades.</p>
+    </section>
+
+    <section id="accesibilidad" class="card">
+      <h2>Accesibilidad</h2>
+      <p>El diseño busca ser accesible económicamente y de fácil uso, para que pueda implementarse en escuelas, centros de salud y entornos públicos.</p>
+    </section>
+
+    <section id="impacto" class="card">
+      <h2>Impacto educativo y laboral</h2>
+      <p>El guante traductor puede ser utilizado por docentes y compañeros de alumnos sordos, así como en lugares de trabajo, permitiendo una mejor integración social y profesional.</p>
+    </section>
+
+    <section id="etica" class="card">
+      <h2>Ética y privacidad</h2>
+      <p>El proyecto respeta la privacidad de los usuarios, garantizando que los datos obtenidos sean usados exclusivamente con fines educativos y de inclusión, sin almacenar información personal.</p>
+    </section>
+
+    <footer>
+  <p>INSTITUTO TECNOLÓGICO SUPERIOR DE PANUCO</p>
+  <p><strong>Autores:</strong></p>
+  <p><b>Adriel Hernández Pérez</b></p>
+  <p><b>Mónica Lizbeth Galindo Hernández</b></p>
+  <p><b>Glendy Yuset Rivera Santos</b></p>
+  <p><b>Daira Jeannine Villeda Castillo</b></p>
+  <p>Asesor: <b>Ing. Juan Carlo Ramírez Vázquez</b></p>
+</footer>
+
+
+  </div>
+</main>
+
+</body>
+</html>
+
+
+
+
